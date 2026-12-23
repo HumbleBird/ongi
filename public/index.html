@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온기 - 오늘의 작은 선행을 남겨요</title>
+<meta name="description" content="내가 한 작은 선행을 사진이나 영상으로 남기고, 서로 하트로 응원해요. 도움은 다음 사람에게로 이어집니다.">
+<meta property="og:title" content="온기"><meta property="og:description" content="오늘의 작은 선행을 남기고 다음 사람에게 이어가요.">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--c:#8f7be0;--c2:#6c5bc4;--mint:#8fd6c2;--pink:#f6a9c4;--line:#ece8f5;--t:#25232e;--s:#7b7788}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--t);background:linear-gradient(180deg,#f6f1ff,#eefaf6 60%,#fff6f2) fixed;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:var(--c2)}
+.bar{background:#fffe;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;max-width:520px;margin:auto}
+.logo{font-weight:800;font-size:22px;color:var(--c);display:flex;align-items:center;gap:6px}
+.logo i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ff9a7a 40%,#fff6f2 42%)}
+.sp{flex:1}
+.pill{border-radius:20px;padding:8px 14px;font-weight:700;font-size:14px}
+.pri{background:var(--c);color:#fff}.ghost{background:#f1ecff;color:var(--c2)}
+main{max-width:470px;margin:0 auto;padding:12px 0 90px}
+.tabs{display:flex;gap:6px;margin:0 12px 12px}
+.tabs button{flex:1;padding:9px;border-radius:12px;font-weight:700;font-size:14px;background:#fff8;color:var(--s)}
+.tabs button.on{background:#fff;color:var(--c2);box-shadow:0 1px 4px #0001}
+.hero{margin:0 12px 14px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#ece4ff,#d9f3ea);font-size:13px;line-height:1.55}
+.hero b{color:var(--c2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 8px 18px;overflow:hidden}
+.who{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.who .n{font-weight:700;font-size:14px}.who .d{font-size:11px;color:var(--s)}
+.media{aspect-ratio:1;background:#f3f0fa;display:grid;place-items:center;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.act{display:flex;align-items:center;gap:12px;padding:8px 12px 0;font-size:24px}
+.act .hb.on{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.act .sm{font-size:12px;color:var(--s);margin-left:auto}
+.act .go{font-size:12px;font-weight:700;color:var(--c2);background:#f1ecff;border-radius:14px;padding:5px 10px}
+.likes{padding:2px 12px;font-weight:700;font-size:13px}
+.cap{padding:4px 12px 8px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.chain{margin:0 12px 12px;font-size:12px;color:var(--c2);background:#f0ebff;border-radius:8px;padding:6px 10px;display:inline-block}
+.more{display:block;margin:0 auto 20px;padding:10px 22px}
+.box2{margin:0 12px 14px;background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);font-size:14px;line-height:1.6}
+.pg{height:8px;background:#eee;border-radius:8px;margin:8px 0;overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,#b9a8f5,#8fd6c2)}
+.bd{display:inline-block;background:#fff3c4;border-radius:20px;padding:5px 11px;font-weight:700;font-size:13px;margin:3px 4px 3px 0}
+.bd.lock{background:#f1f0f4;color:#a09cad;font-weight:500}
+.modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:10}
+.modal.show{display:grid}
+.box{background:#fff;border-radius:16px;width:min(440px,94vw);padding:18px;max-height:92vh;overflow:auto}
+.box h3{margin-bottom:10px}
+.drop{border:2px dashed #d9d2ee;border-radius:12px;min-height:170px;display:grid;place-items:center;text-align:center;color:var(--s);cursor:pointer;overflow:hidden;font-size:14px}
+.drop img,.drop video{width:100%;max-height:300px;object-fit:cover}
+textarea,input[type=text],input[type=email],input[type=password]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1;padding:11px;border-radius:10px;font-weight:700}
+.no{background:#f0eef5}
+.rule{font-size:12px;color:#555;background:#f7f5ff;border-radius:10px;padding:10px;margin-top:10px;line-height:1.55}
+.rule label{display:flex;gap:8px;margin-top:6px;font-weight:700;color:var(--t)}
+.rule.err{outline:2px solid #e0568b}
+.sn{width:100%;padding:11px;border-radius:10px;font-weight:700;margin-top:8px}
+.g{background:#fff;border:1px solid #ddd}.k{background:#fee500;color:#191919}
+.h{display:block;color:var(--s);font-size:12px;margin-top:8px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#25232ef0;color:#fff;border-radius:22px;padding:10px 18px;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+footer{max-width:470px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--s);text-align:center;line-height:1.8}
+.demo{background:#fff3c4;font-size:12px;text-align:center;padding:6px}
+.adm{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;font-size:13px}
+.adm img,.adm video{width:100%;max-height:200px;object-fit:cover;border-radius:8px}
+.adm .row button{padding:8px;font-size:13px}
+.empty{text-align:center;color:var(--s);padding:40px 20px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" style="display:none">서버 연결 전 데모예요. 올린 내용은 이 브라우저에만 저장돼요.</div>
+<div class="bar"><header>
+  <div class="logo"><i></i>온기</div><div class="sp"></div>
+  <button class="pill pri" id="upBtn">＋ 선행 올리기</button>
+  <button class="pill ghost" id="loginBtn">로그인</button>
+</header></div>
+<main>
+  <div class="tabs" id="tabs"><button data-v="feed" class="on">피드</button><button data-v="me">내 선행</button><button data-v="adm" id="admTab" style="display:none">관리</button></div>
+  <div id="view"></div>
+</main>
+<footer><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보 처리방침</a> · 문의 miho.devstudio@gmail.com<br>오늘의 작은 선행이 다음 사람에게 이어져요.</footer>
+
+<div class="modal" id="mUp"><div class="box">
+  <h3>선행 인증하기</h3>
+  <div id="chainNote" class="h" style="display:none;margin:0 0 8px"></div>
+  <input type="file" id="f" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" hidden><label class="drop" id="drop" for="f"><span>📷 사진 또는 🎬 영상을 골라 주세요<br><small>사진 10MB, 영상 50MB · 60초 이하</small></span></label>
+  <textarea id="cap" rows="3" maxlength="500" placeholder="어떤 선행이었나요?"></textarea>
+  <div class="rule" id="rule">🚫 <b>AI로 만든 사진·영상·글은 올릴 수 없어요.</b> 직접 겪고 직접 찍은 선행만 인증해요. 얼굴이 나오는 분이 있다면 그분의 동의를 받아 주세요. 의심되는 글은 신고할 수 있고, 확인되면 삭제돼요.
+    <label><input type="checkbox" id="ck"> 직접 찍고 쓴 것이며 AI로 만들지 않았어요</label></div>
+  <small class="h" id="upMsg"></small>
+  <div class="row"><button class="no" id="upCancel">취소</button><button class="pill pri" id="upGo" style="border-radius:10px">올리기</button></div>
+</div></div>
+
+<div class="modal" id="mAuth"><div class="box">
+  <h3 id="aTitle">로그인</h3>
+  <button class="sn g" data-oa="google">Google로 계속하기</button>
+  <button class="sn k" data-oa="kakao">카카오로 계속하기</button>
+  <div class="h" style="text-align:center;margin:12px 0 0">또는 이메일로</div>
+  <input type="text" id="nk" placeholder="별명 (가입할 때만)" maxlength="20" style="display:none">
+  <input type="email" id="em" placeholder="이메일" autocomplete="email">
+  <input type="password" id="pw" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
+  <label class="h" id="agreeL" style="display:none"><input type="checkbox" id="agree"> <a href="/terms.html" target="_blank">이용약관</a>과 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하고, 만 14세 이상입니다.</label>
+  <div class="row"><button class="no" id="aCancel">닫기</button><button class="pill pri" id="aGo" style="border-radius:10px">로그인</button></div>
+  <button class="h" id="aSwap" style="width:100%;text-align:center;text-decoration:underline">처음이신가요? 가입하기</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CFG=window.ONGI_CONFIG||{};const LIVE=!!(CFG.url&&CFG.key&&window.supabase);
+const sb=LIVE?window.supabase.createClient(CFG.url,CFG.key):null;
+const cols=["#b9a8f5","#8fd6c2","#f6a9c4","#9cc5f2","#f7c98b"];
+const MAX_IMG=10*1024*1024,MAX_VID=50*1024*1024,MAX_SEC=60;
+let USER=null,view="feed",fromDeed=null,file=null,liked=new Set(),feed=[],done=false;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),3200)}
+function ago(s){const d=(Date.now()-new Date(s))/1000;if(d<60)return"방금";if(d<3600)return Math.floor(d/60)+"분 전";if(d<86400)return Math.floor(d/3600)+"시간 전";return Math.floor(d/86400)+"일 전"}
+
+/* ---------- 데이터 층: 서버(LIVE) 또는 이 브라우저의 데모 ---------- */
+const seed=[
+{id:"s1",nickname:"하늘",caption:"폭우 오는 날 버스 정류장에서 할머니께 우산을 씌워 드리고 집 앞까지 모셔다 드렸어요.",emoji:"☂️",hearts:128,chain_count:2,created_at:new Date(Date.now()-7200e3).toISOString()},
+{id:"s2",nickname:"민트",caption:"동네 보호소에 사료 20kg을 기부했어요. 작지만 따뜻한 한 끼가 되길!",emoji:"🐶",hearts:94,chain_count:1,from_deed:"s1",from_name:"하늘",created_at:new Date(Date.now()-86400e3).toISOString()},
+{id:"s3",nickname:"소라",caption:"새벽에 일하시는 환경미화원분들께 따뜻한 빵과 커피를 드렸어요.",emoji:"🍞",hearts:211,chain_count:0,from_deed:"s2",from_name:"민트",created_at:new Date(Date.now()-90000e3).toISOString()}];
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem("ongi-"+k)||"")??d}catch(e){return d}};
+const lset=(k,v)=>{try{localStorage.setItem("ongi-"+k,JSON.stringify(v))}catch(e){}};
+const D=LIVE?{
+ async user(){const{data:{session}}=await sb.auth.getSession();if(!session)return null;const{data}=await sb.from("profiles").select("id,nickname,is_admin,banned").eq("id",session.user.id).single();return data?{...data}:null},
+ async list(before){let q=sb.from("deed_feed").select("*").eq("hidden",false).order("created_at",{ascending:false}).limit(12);if(before)q=q.lt("created_at",before);const{data,error}=await q;if(error)throw error;
+  const ids=(data||[]).map(d=>d.from_deed).filter(Boolean);let names={};if(ids.length){const r=await sb.from("deed_feed").select("id,nickname").in("id",ids);(r.data||[]).forEach(x=>names[x.id]=x.nickname)}
+  return(data||[]).map(d=>({...d,url:sb.storage.from("deeds").getPublicUrl(d.media_path).data.publicUrl,from_name:names[d.from_deed]}))},
+ async myLikes(ids){if(!USER||!ids.length)return[];const{data}=await sb.from("hearts").select("deed_id").eq("user_id",USER.id).in("deed_id",ids);return(data||[]).map(x=>x.deed_id)},
+ async like(id,on){const r=on?await sb.from("hearts").insert({deed_id:id}):await sb.from("hearts").delete().eq("deed_id",id).eq("user_id",USER.id);if(r.error)throw r.error},
+ async post(blob,type,caption,from){const ext=type==="video"?(blob.type.includes("webm")?"webm":blob.type.includes("quicktime")?"mov":"mp4"):"jpg";
+  const path=USER.id+"/"+Date.now()+"."+ext;const u=await sb.storage.from("deeds").upload(path,blob,{contentType:blob.type,upsert:false});if(u.error)throw u.error;
+  const r=await sb.from("deeds").insert({caption,media_path:path,media_type:type,from_deed:from||null,ai_confirmed:true});if(r.error){await sb.storage.from("deeds").remove([path]);throw r.error}},
+ async mine(){const{data,error}=await sb.from("deed_feed").select("*").eq("user_id",USER.id).order("created_at",{ascending:false});if(error)throw error;return(data||[]).map(d=>({...d,url:sb.storage.from("deeds").getPublicUrl(d.media_path).data.publicUrl}))},
+ async remove(d){await sb.storage.from("deeds").remove([d.media_path]);const r=await sb.from("deeds").delete().eq("id",d.id);if(r.error)throw r.error},
+ async report(id,reason){const r=await sb.from("reports").insert({deed_id:id,reason});if(r.error){if(r.error.code==="23505")return;throw r.error}},
+ async queue(){const{data}=await sb.from("deed_feed").select("*").eq("hidden",true).order("created_at",{ascending:false});const ids=(data||[]).map(d=>d.id);let rs=[];if(ids.length)rs=(await sb.from("reports").select("deed_id,reason").in("deed_id",ids)).data||[];
+  return(data||[]).map(d=>({...d,url:sb.storage.from("deeds").getPublicUrl(d.media_path).data.publicUrl,reports:rs.filter(r=>r.deed_id===d.id).map(r=>r.reason)}))},
+ async restore(id){await sb.from("reports").delete().eq("deed_id",id);const r=await sb.from("deeds").update({hidden:false,hidden_reason:null}).eq("id",id);if(r.error)throw r.error},
+ async ban(uid){const r=await sb.from("profiles").update({banned:true}).eq("id",uid);if(r.error)throw r.error}
+}:{
+ async user(){return ls("user",null)},
+ async list(){const mine=ls("deeds",[]).filter(d=>!d.hidden);return[...mine,...seed]},
+ async myLikes(){return ls("likes",[])},
+ async like(id,on){const s=new Set(ls("likes",[]));on?s.add(id):s.delete(id);lset("likes",[...s])},
+ async post(blob,type,caption,from){const url=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(blob)});
+  const a=ls("deeds",[]);const f=[...a,...seed].find(x=>x.id===from);a.unshift({id:"u"+Date.now(),user_id:"me",nickname:USER.nickname,caption,media_type:type,url:type==="image"&&url.length<900000?url:"",emoji:"🌱",hearts:0,chain_count:0,from_deed:from||null,from_name:f&&f.nickname,created_at:new Date().toISOString()});lset("deeds",a)},
+ async mine(){return ls("deeds",[])},
+ async remove(d){lset("deeds",ls("deeds",[]).filter(x=>x.id!==d.id))},
+ async report(id){},
+ async queue(){return[]},async restore(){},async ban(){}
+};
+
+/* ---------- AI 생성 표시 검사 (일부만 걸러낼 수 있어요) ---------- */
+const AI_MARKS=["trainedAlgorithmicMedia","compositeWithTrainedAlgorithmicMedia","compositeSynthetic","algorithmicMedia","Made with Google AI","Generated by AI","AI Generated","DALL-E","DALL·E","Midjourney","Stable Diffusion","Adobe Firefly","Imagen"];
+async function looksAI(f){try{const n=f.size;const parts=n<=12*1048576?[f]:[f.slice(0,2097152),f.slice(n-2097152)];
+ for(const p of parts){const txt=new TextDecoder("latin1").decode(await p.arrayBuffer());if(AI_MARKS.some(m=>txt.includes(m)))return true}}catch(e){}return false}
+
+/* ---------- 이미지 줄이기(저장 공간 절약) ---------- */
+function shrink(f){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("사진을 처리하지 못했어요")),"image/jpeg",.85);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error("사진을 열 수 없어요"));img.src=URL.createObjectURL(f)})}
+function vidDuration(f){return new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{res(v.duration);URL.revokeObjectURL(v.src)};v.onerror=()=>res(0);v.src=URL.createObjectURL(f)})}
+
+/* ---------- 화면 ---------- */
+function card(d,i,opts={}){const on=liked.has(d.id);const nm=d.nickname||"온기친구";
+ const media=d.media_type==="video"&&d.url?`<video src="${esc(d.url)}" controls playsinline preload="metadata"></video>`:d.url?`<img src="${esc(d.url)}" alt="" loading="lazy">`:`<span style="font-size:84px">${esc(d.emoji||"🌱")}</span>`;
+ return `<div class="card" data-id="${esc(d.id)}"><div class="who"><div class="av" style="background:${cols[i%5]}">${esc(nm[0])}</div><div><div class="n">${esc(nm)}</div><div class="d">${ago(d.created_at)}</div></div></div>
+ <div class="media" ${d.url?"":`style="background:${cols[i%5]}33"`}>${media}</div>
+ <div class="act"><button class="hb ${on?"on":""}" data-like="${esc(d.id)}" aria-label="하트">${on?"❤️":"🤍"}</button><button class="go" data-next="${esc(d.id)}" data-nn="${esc(nm)}">🔗 나도 이어가기</button>
+ ${opts.mine?`<button class="sm" data-del="${esc(d.id)}">삭제</button>`:`<button class="sm" data-rep="${esc(d.id)}">🚩 신고</button>`}</div>
+ <div class="likes">하트 ${Number(d.hearts||0)+(on&&!LIVE?1:0)}개${d.chain_count>0?` · 🔗 ${Number(d.chain_count)}명에게 이어졌어요`:""}</div>
+ <div class="cap"><b>${esc(nm)}</b> ${esc(d.caption)}</div>${d.from_deed?`<div class="chain">🔗 ${esc(d.from_name||"누군가")}님의 선행에서 이어졌어요</div>`:'<div style="height:6px"></div>'}</div>`}
+
+async function renderFeed(more){const v=$("#view");
+ if(!more){feed=[];done=false;v.innerHTML=`<div class="hero">오늘 내가 한 작은 선행을 <b>사진이나 영상</b>으로 남겨요. 도움을 받은 사람이 <b>다음 사람</b>에게 이어가면, 온기가 퍼져 나가요. 🔗 <b>나도 이어가기</b>를 눌러 보세요.</div><div id="list"></div><button class="pill ghost more" id="more" style="display:none">더 보기</button>`}
+ try{const before=feed.length&&LIVE?feed[feed.length-1].created_at:null;const rows=await D.list(before);if(!LIVE||rows.length<12)done=true;feed.push(...rows);
+  const l=await D.myLikes(rows.map(r=>r.id));l.forEach(x=>liked.add(x));
+  $("#list").insertAdjacentHTML("beforeend",rows.map((d,i)=>card(d,feed.length-rows.length+i)).join(""));
+  if(!feed.length)$("#list").innerHTML='<div class="empty">아직 올라온 선행이 없어요.<br>첫 번째 온기를 남겨 보세요!</div>';
+  $("#more").style.display=done?"none":"block"}catch(e){toast("불러오지 못했어요: "+e.message)}}
+
+const BADGES=[[3,"🏅","따뜻한 손","선행 3번"],[10,"🌟","온기 나눔이","선행 10번"],[30,"🌳","온기 나무","선행 30번"]];
+async function renderMe(){const v=$("#view");if(!USER){v.innerHTML='<div class="empty">로그인하면 내 선행과 뱃지를 볼 수 있어요.<br><br><button class="pill pri" id="goLogin">로그인</button></div>';$("#goLogin").onclick=()=>openAuth();return}
+ const rows=await D.mine();const n=rows.filter(r=>!r.hidden).length;const ch=rows.reduce((a,r)=>a+Number(r.chain_count||0),0);
+ const next=BADGES.find(b=>n<b[0]);const bs=BADGES.map(b=>n>=b[0]?`<span class="bd">${b[1]} ${b[2]}</span>`:`<span class="bd lock">🔒 ${b[2]} (${b[3]})</span>`).join("")+(ch>=3?`<span class="bd">🔗 세 사람 이음</span>`:`<span class="bd lock">🔒 세 사람 이음 (내 선행이 3명에게 이어지면)</span>`);
+ v.innerHTML=`<div class="box2"><b>${esc(USER.nickname)}</b>님의 선행 <b>${n}</b>번<div class="pg"><i style="width:${next?Math.min(100,n/next[0]*100):100}%"></i></div><span style="color:var(--s);font-size:13px">${next?`${next[2]} 뱃지까지 ${next[0]-n}번 남았어요.`:"모든 선행 뱃지를 모았어요!"}</span><div style="margin-top:8px">${bs}</div></div><div id="list">${rows.map((d,i)=>card(d,i,{mine:true})).join("")||'<div class="empty">아직 올린 선행이 없어요.</div>'}</div>`}
+async function renderAdm(){const v=$("#view");const q=await D.queue();v.innerHTML=`<div class="box2"><b>숨김 처리된 글</b> ${q.length}건<br><span style="color:var(--s);font-size:13px">신고가 3건 쌓이면 자동으로 숨겨져요. 확인 후 복구하거나 삭제하세요.</span>${q.map(d=>`<div class="adm">${d.media_type==="video"?`<video src="${esc(d.url)}" controls></video>`:`<img src="${esc(d.url)}">`}<div><b>${esc(d.nickname)}</b> ${esc(d.caption)}</div><div style="color:var(--s)">신고 사유: ${d.reports.map(esc).join(" / ")||"-"}</div><div class="row"><button class="ghost" data-rs="${d.id}">복구</button><button class="no" data-ad="${d.id}">삭제</button><button class="no" data-bn="${d.user_id}">작성자 정지</button></div></div>`).join("")}</div>`;
+ v.onclick=async e=>{const t=e.target;try{if(t.dataset.rs){await D.restore(t.dataset.rs)}else if(t.dataset.ad){await D.remove(q.find(x=>String(x.id)===t.dataset.ad))}else if(t.dataset.bn){await D.ban(t.dataset.bn);toast("정지했어요");return}else return;renderAdm()}catch(er){toast(er.message)}}}
+function route(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));$("#view").onclick=null;({feed:()=>renderFeed(),me:renderMe,adm:renderAdm})[view]()}
+$("#tabs").onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;route()}};
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-like],[data-next],[data-rep],[data-del],#more");if(!t)return;
+ if(t.id==="more"){return renderFeed(true)}
+ if(t.dataset.like){if(!USER)return openAuth();const id=isNaN(t.dataset.like)?t.dataset.like:Number(t.dataset.like);const on=!liked.has(id);try{await D.like(id,on);on?liked.add(id):liked.delete(id);const old=t.closest(".card").querySelector(".likes");t.classList.toggle("on",on);t.textContent=on?"❤️":"🤍";const m=old.textContent.match(/하트 (\d+)개/);if(m)old.firstChild.textContent=old.firstChild.textContent.replace(/\d+/,Number(m[1])+(on?1:-1))}catch(er){toast(er.message)}}
+ else if(t.dataset.next){if(!USER)return openAuth();fromDeed=isNaN(t.dataset.next)?t.dataset.next:Number(t.dataset.next);$("#chainNote").style.display="block";$("#chainNote").textContent="🔗 "+t.dataset.nn+"님의 선행에서 이어져요";openUp(true)}
+ else if(t.dataset.rep){if(!USER)return openAuth();const reason=await ask("신고 사유를 적어 주세요 (AI로 만든 것 같아요, 부적절해요 등)");if(!reason)return;try{await D.report(isNaN(t.dataset.rep)?t.dataset.rep:Number(t.dataset.rep),reason.slice(0,300));toast("신고했어요. 확인할게요");t.textContent="신고함";t.disabled=true}catch(er){toast(er.message)}}
+ else if(t.dataset.del){if(!await ask("정말 삭제할까요? 삭제하려면 '삭제'라고 적어 주세요")=="삭제")return;const d=(await D.mine()).find(x=>String(x.id)===t.dataset.del);try{await D.remove(d);toast("삭제했어요");renderMe()}catch(er){toast(er.message)}}});
+function ask(q){return new Promise(res=>{const m=document.createElement("div");m.className="modal show";m.innerHTML=`<div class="box"><h3 style="font-size:15px;line-height:1.5">${esc(q)}</h3><input type="text" maxlength="300"><div class="row"><button class="no">취소</button><button class="pill pri" style="border-radius:10px">확인</button></div></div>`;document.body.append(m);const i=m.querySelector("input"),[a,b]=m.querySelectorAll("button");i.focus();a.onclick=()=>{m.remove();res(null)};b.onclick=()=>{const v=i.value.trim();m.remove();res(v)}})}
+
+/* ---------- 올리기 ---------- */
+function openUp(keep){if(!USER)return openAuth();if(USER.banned)return toast("이용이 정지된 계정이에요");if(!keep){fromDeed=null;$("#chainNote").style.display="none"}$("#mUp").classList.add("show")}
+function closeUp(){$("#mUp").classList.remove("show")}
+$("#upBtn").onclick=()=>openUp();$("#upCancel").onclick=closeUp;
+$("#f").onchange=async()=>{const x=$("#f").files[0];file=null;if(!x)return;const msg=$("#upMsg");msg.textContent="";const vid=x.type.startsWith("video/");
+ if(vid?x.size>MAX_VID:x.size>MAX_IMG){msg.textContent=vid?"영상은 50MB 이하만 올릴 수 있어요":"사진은 10MB 이하만 올릴 수 있어요";$("#f").value="";return}
+ if(vid&&await vidDuration(x)>MAX_SEC){msg.textContent="영상은 60초 이하만 올릴 수 있어요";$("#f").value="";return}
+ if(await looksAI(x)){msg.textContent="이 파일에는 AI로 만들어졌다는 표시가 있어서 올릴 수 없어요. 직접 찍은 사진·영상을 올려 주세요.";$("#f").value="";return}
+ file=x;const u=URL.createObjectURL(x);$("#drop").innerHTML=vid?`<video src="${u}" controls playsinline></video>`:`<img src="${u}">`};
+$("#upGo").onclick=async()=>{const msg=$("#upMsg");if(!file)return msg.textContent="사진이나 영상을 골라 주세요";if(!$("#cap").value.trim())return msg.textContent="어떤 선행이었는지 적어 주세요";
+ if(!$("#ck").checked){$("#rule").classList.add("err");return msg.textContent="AI로 만들지 않았다는 확인이 필요해요"}
+ $("#upGo").disabled=true;msg.textContent="올리는 중이에요...";try{const vid=file.type.startsWith("video/");const blob=vid?file:await shrink(file);
+  await D.post(blob,vid?"video":"image",$("#cap").value.trim(),fromDeed);file=null;$("#f").value="";$("#cap").value="";$("#ck").checked=false;$("#rule").classList.remove("err");$("#drop").innerHTML='<span>📷 사진 또는 🎬 영상을 골라 주세요<br><small>사진 10MB, 영상 50MB · 60초 이하</small></span>';msg.textContent="";closeUp();toast("선행을 남겼어요. 고마워요!");view="feed";route()
+ }catch(e){msg.textContent="올리지 못했어요: "+e.message}finally{$("#upGo").disabled=false}};
+
+/* ---------- 로그인 ---------- */
+let signup=false;
+function openAuth(){$("#mAuth").classList.add("show")}
+function authMode(){$("#aTitle").textContent=signup?"가입하기":"로그인";$("#aGo").textContent=signup?"가입":"로그인";$("#nk").style.display=signup?"block":"none";$("#agreeL").style.display=signup?"block":"none";$("#aSwap").textContent=signup?"이미 계정이 있어요":"처음이신가요? 가입하기"}
+$("#aSwap").onclick=()=>{signup=!signup;authMode()};$("#aCancel").onclick=()=>$("#mAuth").classList.remove("show");
+$("#loginBtn").onclick=async()=>{if(USER){if(LIVE)await sb.auth.signOut();else lset("user",null);USER=null;liked=new Set();authUI();view="feed";route()}else openAuth()};
+document.querySelectorAll("[data-oa]").forEach(b=>b.onclick=async()=>{if(!LIVE)return toast("데모에서는 소셜 로그인이 동작하지 않아요. 이메일로 해 보세요");const{error}=await sb.auth.signInWithOAuth({provider:b.dataset.oa,options:{redirectTo:location.origin+"/"}});if(error)toast(error.message)});
+$("#aGo").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value,nk=$("#nk").value.trim();if(!em||pw.length<6)return toast("이메일과 6자 이상 비밀번호를 적어 주세요");
+ if(signup&&(!nk||!$("#agree").checked))return toast("별명을 적고 약관에 동의해 주세요");
+ if(!LIVE){lset("user",{id:"me",nickname:nk||em.split("@")[0],is_admin:false});USER=await D.user();$("#mAuth").classList.remove("show");authUI();return route()}
+ const r=signup?await sb.auth.signUp({email:em,password:pw,options:{data:{nickname:nk}}}):await sb.auth.signInWithPassword({email:em,password:pw});
+ if(r.error)return toast(r.error.message);if(signup&&!r.data.session){$("#mAuth").classList.remove("show");return toast("확인 메일을 보냈어요. 메일의 링크를 눌러 주세요")}
+ USER=await D.user();$("#mAuth").classList.remove("show");authUI();route();toast((USER?USER.nickname:"")+"님 환영해요"+" 🌱")};
+function authUI(){$("#loginBtn").textContent=USER?"로그아웃":"로그인";$("#admTab").style.display=USER&&USER.is_admin?"block":"none"}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m&&m.id)m.classList.remove("show")}));
+
+(async()=>{if(!LIVE)$("#demo").style.display="block";try{USER=await D.user()}catch(e){}authUI();if(LIVE)sb.auth.onAuthStateChange(async(ev)=>{if(ev==="SIGNED_IN"&&!USER){USER=await D.user();authUI()}});route()})();
+</script>
+</body></html>
