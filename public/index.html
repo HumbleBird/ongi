@@ -98,12 +98,13 @@ footer{max-width:470px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:va
   <h3 id="aTitle">로그인</h3>
   <button class="sn g" data-oa="google">Google로 계속하기</button>
   <button class="sn k" data-oa="kakao">카카오로 계속하기</button>
-  <div class="h" style="text-align:center;margin:12px 0 0">또는 이메일로</div>
+  <div class="h" id="orTxt" style="text-align:center;margin:12px 0 0">또는 이메일로</div>
   <input type="text" id="nk" placeholder="별명 (가입할 때만)" maxlength="20" style="display:none">
   <input type="email" id="em" placeholder="이메일" autocomplete="email">
   <input type="password" id="pw" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
   <label class="h" id="agreeL" style="display:none"><input type="checkbox" id="agree"> <a href="/terms.html" target="_blank">이용약관</a>과 <a href="/privacy.html" target="_blank">개인정보 처리방침</a>에 동의하고, 만 14세 이상입니다.</label>
-  <div class="row"><button class="no" id="aCancel">닫기</button><button class="pill pri" id="aGo" style="border-radius:10px">로그인</button></div>
+  <div id="sent" style="display:none;margin-top:12px;background:#f0ebff;border:2px solid #8f7be0;border-radius:12px;padding:14px;font-size:14px;line-height:1.6"></div>
+  <div class="row" id="aRow"><button class="no" id="aCancel">닫기</button><button class="pill pri" id="aGo" style="border-radius:10px">로그인</button></div>
   <button class="h" id="aSwap" style="width:100%;text-align:center;text-decoration:underline">처음이신가요? 가입하기</button>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -219,7 +220,7 @@ $("#upGo").onclick=async()=>{const msg=$("#upMsg");if(!file)return msg.textConte
 
 /* ---------- 로그인 ---------- */
 let signup=false;
-function openAuth(){$("#mAuth").classList.add("show")}
+function openAuth(){resetAuth();$("#mAuth").classList.add("show")}
 function authMode(){$("#aTitle").textContent=signup?"가입하기":"로그인";$("#aGo").textContent=signup?"가입":"로그인";$("#nk").style.display=signup?"block":"none";$("#agreeL").style.display=signup?"block":"none";$("#aSwap").textContent=signup?"이미 계정이 있어요":"처음이신가요? 가입하기"}
 $("#aSwap").onclick=()=>{signup=!signup;authMode()};$("#aCancel").onclick=()=>$("#mAuth").classList.remove("show");
 $("#loginBtn").onclick=async()=>{if(USER){if(LIVE)await sb.auth.signOut();else lset("user",null);USER=null;liked=new Set();authUI();view="feed";route()}else openAuth()};
@@ -228,8 +229,10 @@ $("#aGo").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value,nk=
  if(signup&&(!nk||!$("#agree").checked))return toast("별명을 적고 약관에 동의해 주세요");
  if(!LIVE){lset("user",{id:"me",nickname:nk||em.split("@")[0],is_admin:false});USER=await D.user();$("#mAuth").classList.remove("show");authUI();return route()}
  const r=signup?await sb.auth.signUp({email:em,password:pw,options:{data:{nickname:nk}}}):await sb.auth.signInWithPassword({email:em,password:pw});
- if(r.error)return toast(r.error.message);if(signup&&!r.data.session){$("#mAuth").classList.remove("show");return toast("확인 메일을 보냈어요. 메일의 링크를 눌러 주세요")}
+ if(r.error)return toast(/not confirmed/i.test(r.error.message)?'아직 이메일 인증을 하지 않았어요. 가입할 때 받은 메일의 인증 링크를 눌러 주세요':/Invalid login/i.test(r.error.message)?'이메일이나 비밀번호가 맞지 않아요':/already|registered/i.test(r.error.message)?'이미 가입된 이메일이에요. 로그인해 주세요':r.error.message);if(signup&&!r.data.session){showSent(em);return}
  USER=await D.user();$("#mAuth").classList.remove("show");authUI();route();toast((USER?USER.nickname:"")+"님 환영해요"+" 🌱")};
+function showSent(em){document.querySelectorAll('#mAuth input,#mAuth [data-oa],#aRow,#aSwap,#agreeL,#aGo,#orTxt').forEach(e=>e.style.display='none');const b=$('#sent');b.style.display='block';b.innerHTML='📧 <b>이메일 인증이 필요해요</b><br><b>'+esc(em)+'</b> 로 인증 메일을 보냈어요.<br>메일 안의 <b>인증 링크를 눌러야</b> 가입이 끝나요. 메일이 안 보이면 스팸함도 확인해 주세요.<div class="row"><button class="no" id="sentOk">확인했어요</button></div>';$('#aTitle').textContent='메일을 확인해 주세요';$('#sentOk').onclick=()=>{$('#mAuth').classList.remove('show');resetAuth()}}
+function resetAuth(){document.querySelectorAll('#mAuth input,#mAuth [data-oa],#aRow,#aSwap,#aGo,#orTxt').forEach(e=>e.style.display='');$('#sent').style.display='none';signup=false;authMode()}
 function authUI(){$("#loginBtn").textContent=USER?"로그아웃":"로그인";$("#admTab").style.display=USER&&USER.is_admin?"block":"none"}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m&&m.id)m.classList.remove("show")}));
 
